@@ -150,10 +150,13 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
   res.status(500).json({ error: 'Internal server error' })
 })
 
-app.listen(PORT, () => {
-  console.log(`✅ Express server running on port ${PORT}`)
-  // Connect at startup so the first visitor does not have to wait for it.
-  connectDb().catch(err => console.error('Database unavailable:', err.message))
-})
+// On Vercel the app runs as a function (api/server.ts), which must not open a port.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`✅ Express server running on port ${PORT}`)
+    // Connect at startup so the first visitor does not have to wait for it.
+    connectDb().catch(err => console.error('Database unavailable:', err.message))
+  })
+}
 
 export default app

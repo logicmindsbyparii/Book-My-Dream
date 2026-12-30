@@ -12,7 +12,7 @@ export async function POST(request) {
   if (!authorization.startsWith('Bearer ')) return json({ error: 'Unauthorized' }, 401)
   let check
   try {
-    check = await fetch(`${process.env.VITE_API_URL}/api/admin/stats`, { headers: { authorization } })
+    check = await fetch(new URL('/api/admin/stats', request.url), { headers: { authorization } })
   } catch {
     return json({ error: 'Could not reach the server. Please try again.' }, 502)
   }

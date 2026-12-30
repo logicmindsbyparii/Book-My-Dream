@@ -1,5 +1,7 @@
-// The backend address (Render) comes from VITE_API_URL in Vercel. Local dev uses the Vite proxy.
-export const API_URL = import.meta.env.VITE_API_URL || '';
+// The backend runs on Vercel next to the site (api/server.ts), so every request goes to
+// the site's own domain. Local dev uses the Vite proxy. The old VITE_API_URL setting,
+// which pointed at Render, is deliberately not used any more.
+export const API_URL = '';
 
 export const getImageUrl = (path: string | undefined) => {
   if (!path) return '';

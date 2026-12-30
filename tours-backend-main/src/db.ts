@@ -15,6 +15,8 @@ export function connectDb(): Promise<void> {
       await mongoose.connect(uri, {
         serverSelectionTimeoutMS: 8000,
         maxPoolSize: 5,
+        // The database is shared with other sites, so this site keeps its own database in it.
+        ...(process.env.MONGODB_DB ? { dbName: process.env.MONGODB_DB } : {}),
         ...(user && pass ? { user, pass } : {}),
       })
       await seedOnce()

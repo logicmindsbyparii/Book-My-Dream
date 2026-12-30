@@ -35,9 +35,12 @@ export async function loginHandler(req: Request, res: Response) {
 
   try {
     const now = Date.now()
-    // Render sits behind Cloudflare, which sets the visitor's real address itself.
+    // Vercel and Render (behind Cloudflare) set the visitor's real address themselves.
     // Counted per address and time window, before the password is checked.
-    const visitor = (process.env.RENDER && req.get('cf-connecting-ip')) || req.ip
+    const visitor =
+      (process.env.VERCEL && req.get('x-real-ip')) ||
+      (process.env.RENDER && req.get('cf-connecting-ip')) ||
+      req.ip
     const key = `${visitor}:${Math.floor(now / WINDOW_MS)}`
     const attempt = await LoginAttempt.findOneAndUpdate(
       { _id: key },

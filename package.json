@@ -6,6 +6,9 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@vercel/blob": "^3.0.1"
+    "@vercel/blob": "^3.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mongoose": "^9.14.1"
   }
 }
